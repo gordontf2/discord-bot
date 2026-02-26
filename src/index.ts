@@ -1,5 +1,8 @@
 import { Client, GatewayIntentBits, REST, Routes, SlashCommandBuilder } from "discord.js";
 import type { Interaction } from "discord.js";  // <-- тип импортируется отдельно
+require('dotenv').config();
+const axios = require('axios');
+
 
 // Discord token is required.
 if (!process.env.DISCORD_TOKEN) {
