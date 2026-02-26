@@ -85,6 +85,26 @@ const rest = new REST({ version: "10" }).setToken(process.env.DISCORD_TOKEN);
     }
 })();
 
+async function getFreeGames() {
+    const options = {
+        method: 'GET',
+        url: 'https://game-deals-freebies-api.p.rapidapi.com/epic',
+        headers: {
+            'X-RapidAPI-Key': process.env.RAPIDAPI_KEY,
+            'X-RapidAPI-Host': 'game-deals-freebies-api.p.rapidapi.com'
+        }
+    };
+
+    try {
+        const response = await axios.request(options);
+        return response.data.active;
+    } catch (error) {
+        console.error('API Error:', error);
+        return [];
+    }
+}
+
+
 // 2️⃣ Обработка интеракций (Slash-команд)
 client.on("interactionCreate", async (interaction: Interaction) => {
     if (!interaction.isChatInputCommand()) return;
